@@ -6,140 +6,129 @@
     <title>ThApex Nyhedsoverblik</title>
     <style>
         :root {
-            --bg-color: #f7f9fa;
-            --card-bg: #ffffff;
-            --text-color: #1a202c;
-            --text-muted: #4a5568;
-            --border-color: #e2e8f0;
-            --primary: #1d4ed8;
-            --primary-hover: #1e40af;
-            --badge-bg: #edf2f7;
-            --badge-text: #2d3748;
-            --meta-color: #718096;
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+            --primary: #b91c1c;
+            --link-color: #1d4ed8;
+            --link-hover: #1e40af;
+            --tag-bg: #f3f4f6;
+            --tag-text: #374151;
         }
-
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            margin: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
             padding: 24px 16px;
         }
-
         .container {
             max-width: 800px;
             margin: 0 auto;
         }
-
         header {
-            margin-bottom: 32px;
+            margin-bottom: 28px;
             border-bottom: 2px solid var(--border-color);
             padding-bottom: 16px;
         }
-
-        h1 {
+        header h1 {
             font-size: 2rem;
-            margin: 0 0 8px 0;
-            color: #0f172a;
-            font-weight: 700;
+            font-weight: 800;
+            color: #111827;
             letter-spacing: -0.02em;
         }
-
-        .timestamp {
+        header .meta-date {
             font-size: 0.95rem;
             color: var(--text-muted);
-            font-weight: 500;
+            margin-top: 4px;
         }
-
         .news-list {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
-
-        .news-item {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
+        .news-card {
+            background-color: var(--bg-card);
             border-radius: 8px;
             padding: 20px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
         }
-
-        .news-meta {
+        .news-header {
             display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             align-items: center;
-            gap: 10px;
             margin-bottom: 10px;
-            font-size: 0.85rem;
         }
-
         .badge {
-            background-color: var(--badge-bg);
-            color: var(--badge-text);
-            padding: 2px 8px;
-            border-radius: 4px;
+            font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.03em;
+            padding: 3px 8px;
+            border-radius: 4px;
         }
-
-        .source-name {
-            color: var(--meta-color);
-            font-weight: 500;
+        .badge-source {
+            background-color: #fee2e2;
+            color: #991b1b;
         }
-
-        .news-title {
+        .badge-cat {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+        }
+        .news-rank {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #9ca3af;
+            margin-right: 4px;
+        }
+        .news-card h2 {
             font-size: 1.25rem;
-            margin: 0 0 10px 0;
+            font-weight: 700;
             line-height: 1.35;
-            color: #0f172a;
-            font-weight: 600;
+            margin-bottom: 10px;
+            color: #111827;
         }
-
-        .news-summary {
-            font-size: 0.975rem;
+        .news-card p {
             color: var(--text-muted);
-            margin: 0 0 14px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 14px;
         }
-
-        .news-links {
+        .links-container {
             display: flex;
             align-items: center;
             gap: 12px;
             font-size: 0.9rem;
         }
-
-        .news-links a {
-            color: var(--primary);
+        .main-link {
+            color: var(--link-color);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
         }
-
-        .news-links a:hover {
-            color: var(--primary-hover);
+        .main-link:hover {
+            color: var(--link-hover);
             text-decoration: underline;
         }
-
-        .ida-link {
-            font-size: 0.85rem;
-            color: #64748b;
+        .ida-login {
+            color: #6b7280;
+            font-size: 0.8rem;
+            text-decoration: none;
+            background-color: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
         }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 16px 12px;
-            }
-            h1 {
-                font-size: 1.6rem;
-            }
-            .news-title {
-                font-size: 1.15rem;
-            }
-            .news-item {
-                padding: 16px;
-            }
+        .ida-login:hover {
+            color: #111827;
+            background-color: #e5e7eb;
         }
     </style>
 </head>
@@ -147,273 +136,292 @@
     <div class="container">
         <header>
             <h1>ThApex Nyhedsoverblik</h1>
-            <div class="timestamp">Sidst opdateret: 17-12-2026 kl. 21:15</div>
+            <div class="meta-date">Sidst opdateret: 18-12-2026 kl. 01:10</div>
         </header>
 
         <main class="news-list">
             <!-- 1 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Økonomi</span>
-                    <span class="source-name">DR</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#1</span>
+                    <span class="badge badge-source">TV 2 Nyheder</span>
+                    <span class="badge badge-cat">Samfund & Socialt</span>
                 </div>
-                <h2 class="news-title">Nationalbanken følger ECB og hæver renten</h2>
-                <p class="news-summary">Nationalbanken har hævet de ledende renter i kølvandet på Den Europæiske Centralbanks seneste beslutning om renteforhøjelse. Tiltaget iværksættes for at fastholde den faste kronekurs over for euroen samt for at dæmpe det fortsatte inflationspres i økonomien.</p>
-                <div class="news-links">
-                    <a href="https://www.dr.dk/nyheder/seneste/nationalbanken-foelger-ecb-og-haever-renten-3" target="_blank">Læs original artikel</a>
+                <h2>Tre mødre til handicappede står frem om gruopvækkende problemer på botilbud</h2>
+                <p>Mødre til beboere på botilbuddet Poppelhuset i Jammerbugt Kommune retter skarp kritik mod ledelsen og institutionen for alvorlige svigt. Pårørende beretter om uacceptable vilkår og omsorgssvigt over for sårbare handicappede borgere, hvilket nu møder politisk fordømmelse og krav om handling.</p>
+                <div class="links-container">
+                    <a href="https://nyheder.tv2.dk/samfund/2026-12-17-tre-moedre-til-handicappede-staar-frem-om-gruopvaekkende-problemer-paa-botilbud" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 2 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Arbejdsmarked</span>
-                    <span class="source-name">Fagbevægelsens Hovedorganisation</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#2</span>
+                    <span class="badge badge-source">Fagbevægelsens Hovedorganisation</span>
+                    <span class="badge badge-cat">Arbejdsmarked & Velfærd</span>
                 </div>
-                <h2 class="news-title">FH: Kommission er historisk mulighed for retfærdig pension og trygt arbejdsliv</h2>
-                <p class="news-summary">To ud af tre lønmodtagere er bekymrede for, om helbredet holder frem til pensionsalderen. Ifølge Fagbevægelsens Hovedorganisation tilbyder regeringens nyligt nedsatte arbejds- og familielivskommission en enestående anledning til at skabe tryggere arbejdsvilkår og en værdig tilbagetrækning.</p>
-                <div class="news-links">
-                    <a href="https://fho.dk/blog/2026/12/17/fh-kommission-er-historisk-mulighed-for-retfaerdig-pension-og-trygt-arbejdsliv/" target="_blank">Læs original artikel</a>
+                <h2>FH: Kommission er historisk mulighed for retfærdig pension og trygt arbejdsliv</h2>
+                <p>Næsten to ud af tre lønmodtagere nærer bekymring for, om helbredet holder frem til pensionsalderen. Den nyoprettede arbejdslivskommission kaldes af FH for et afgørende vendepunkt til at sikre værdig tilbagetrækning, forebyggelse af nedslidning og tryghed for hele det danske arbejdsmarked, særligt de yngre generationer.</p>
+                <div class="links-container">
+                    <a href="https://fho.dk/blog/2026/12/17/fh-kommission-er-historisk-mulighed-for-retfaerdig-pension-og-trygt-arbejdsliv/" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 3 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Sikkerhed &amp; Energi</span>
-                    <span class="source-name">Ingeniøren</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#3</span>
+                    <span class="badge badge-source">Arbejderen</span>
+                    <span class="badge badge-cat">Indland & Flygtningepolitik</span>
                 </div>
-                <h2 class="news-title">Nye detaljer om Nord Stream-sabotage: Alle fire gasrør blev forsøgt sprængt</h2>
-                <p class="news-summary">Et hidtil ukendt telefonnotat fra Energistyrelsen fastslår, at der var rettet bevidste sprængningsforsøg mod samtlige fire gasrørledninger i Nord Stream-systemet. Oplysningerne kaster nyt lys over operationens fulde omfang og målsætning under sabotageangrebet i Østersøen.</p>
-                <div class="news-links">
-                    <a href="https://ing.dk/artikel/nye-detaljer-om-nord-stream-sabotage-alle-fire-gasroer-blev-forsoegt-spraengt" target="_blank">Læs original artikel</a>
-                    <a href="https://ing.dk/user/login?destination=/" target="_blank" class="ida-link">(Log ind via IDA)</a>
+                <h2>Danmark har i årevis modtaget flere hundrede flygtninge fra Rwanda</h2>
+                <p>Mens Folketinget behandler et omstridt lovforslag om at overføre afviste asylansøgere til Rwanda, påpeges et markant paradoks: Danmark har i en årrække modtaget og genbosat hundredvis af sårbare flygtninge derfra. Menneskerettighedsforkæmpere kritiserer planerne for at fralægge sig det humanitære asylansvar.</p>
+                <div class="links-container">
+                    <a href="https://arbejderen.dk/indland/danmark-har-i-aarevis-modtaget-flere-hundrede-flygtninge-fra-rwanda/" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 4 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Udlændinge &amp; Rettigheder</span>
-                    <span class="source-name">Arbejderen</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#4</span>
+                    <span class="badge badge-source">Avisen Danmark</span>
+                    <span class="badge badge-cat">Arbejdsliv & Rettigheder</span>
                 </div>
-                <h2 class="news-title">Danmark har i årevis modtaget flere hundrede flygtninge fra Rwanda</h2>
-                <p class="news-summary">Mens Folketinget behandler et lovforslag om at overføre afviste asylansøgere til Rwanda, viser data, at Danmark i årevis selv har genbosat sårbare flygtninge fra det centralafrikanske land. Kritikere peger på den humanitære og politiske modsigelse i regeringens udlændingekurs.</p>
-                <div class="news-links">
-                    <a href="https://arbejderen.dk/indland/danmark-har-i-aarevis-modtaget-flere-hundrede-flygtninge-fra-rwanda/" target="_blank">Læs original artikel</a>
+                <h2>Marks arbejdsgiver satte detektiver på ham – det var ved at smadre en hel familie</h2>
+                <p>En opsigtsvækkende sag belyser konsekvenserne af aggressiv overvågning på arbejdsmarkedet. Mark Thomsen og hans familie blev udsat for et opslidende forløb, da hans arbejdsgiver hyrede privatdetektiver til at skygge ham, hvilket har udløst fornyet debat om lønmodtageres basale beskyttelse og privatliv.</p>
+                <div class="links-container">
+                    <a href="https://avisendanmark.dk/athena-danmark/marks-arbejdsgiver-satte-detektiver-paa-ham-det-var-ved-at-smadre-en-hel-familie?rss" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 5 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Infrastruktur &amp; Energi</span>
-                    <span class="source-name">Ingeniøren</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#5</span>
+                    <span class="badge badge-source">Fagbevægelsens Hovedorganisation</span>
+                    <span class="badge badge-cat">EU & Arbejdsmarked</span>
                 </div>
-                <h2 class="news-title">Kæmpe plan til 94 mia. kroner skal udbygge elnettet: Her er projekterne i fokus</h2>
-                <p class="news-summary">Energinet fremlægger en omfattende investeringsplan til knap 100 milliarder kroner, som omfatter 14 store transmissionsprojekter. Investeringerne skal ruste det danske elnet til den massive elektrificering og integration af vedvarende energi over de kommende år.</p>
-                <div class="news-links">
-                    <a href="https://ing.dk/artikel/kaempe-plan-til-94-mia-kroner-skal-udbygge-elnettet-her-er-projekterne-i-fokus" target="_blank">Læs original artikel</a>
-                    <a href="https://ing.dk/user/login?destination=/" target="_blank" class="ida-link">(Log ind via IDA)</a>
+                <h2>Algoritmer under kontrol, arbejdsmiljø og kædeansvar: Her er EU’s bud på bedre job</h2>
+                <p>Europa-Kommissionen fremlægger et omfattende udspil, der skal give lønmodtagere mere kontrol i det digitale arbejdsliv. Det slås fast, at mennesker altid skal have det afgørende ord ved afskedigelser frem for automatiserede algoritmer. Samtidig styrkes krav om kædeansvar og faglig organisering i hele Europa.</p>
+                <div class="links-container">
+                    <a href="https://fho.dk/blog/2026/12/17/algoritmer-arbejdsmiljoe-og-kaedeansvar-her-er-eus-bud-paa-bedre-job/" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 6 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">It-sikkerhed</span>
-                    <span class="source-name">Version2</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#6</span>
+                    <span class="badge badge-source">Version2</span>
+                    <span class="badge badge-cat">IT & Sikkerhed</span>
                 </div>
-                <h2 class="news-title">CPR-systemet ramt af nyt »massivt« angreb: Nyt system kan tage årevis at udvikle</h2>
-                <p class="news-summary">Efter gentagne datalæk og alvorlige cyberangreb har ministeriet varslet en grundlæggende modernisering af CPR-registeret. Eksperter pointerer, at den nødvendige gentænkning og tekniske omstilling af personnummersystemet vil være en kompliceret opgave, der vil strække sig over flere år.</p>
-                <div class="news-links">
-                    <a href="https://www.version2.dk/artikel/cpr-systemet-ramt-af-nyt-massivt-angreb-nyt-system-kan-tage-aarevis-udvikle" target="_blank">Læs original artikel</a>
-                    <a href="https://www.version2.dk/user/login?destination=/" target="_blank" class="ida-link">(Log ind via IDA)</a>
+                <h2>Efter gigantisk CPR-tyveri: Her skal danske myndigheder rydde op</h2>
+                <p>Efter kompromitteringen af 8,8 millioner CPR-numre i efteråret afslører et internt notat nu de krav, danske myndigheder er blevet pålagt bag kulisserne. Lækagen understreger de dybe sårbarheder i den centrale digitale infrastruktur og behovet for en gennemgribende modernisering af borgernes datafortrolighed.</p>
+                <div class="links-container">
+                    <a href="https://www.version2.dk/artikel/efter-gigantisk-cpr-tyveri-her-skal-danske-myndigheder-rydde-op" target="_blank" class="main-link">Læs original artikel</a>
+                    <a href="https://www.version2.dk/user/login?destination=/" target="_blank" class="ida-login">(Log ind via IDA)</a>
                 </div>
             </article>
 
             <!-- 7 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">International Sikkerhed</span>
-                    <span class="source-name">Arbejderen</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#7</span>
+                    <span class="badge badge-source">Arbejderen</span>
+                    <span class="badge badge-cat">Global Sikkerhed & Økonomi</span>
                 </div>
-                <h2 class="news-title">Rekordomsætning: Våbenfirmaer har gyldne tider</h2>
-                <p class="news-summary">Omsætningen hos verdens 100 største våbenproducenter steg i 2025 med 7,7 procent til 766 milliarder dollar ifølge fredsforskningsinstituttet SIPRI. Væksten anføres især af europæiske industrikoncerner, som oplever markant øget efterspørgsel som følge af oprustning og geopolitiske konflikter.</p>
-                <div class="news-links">
-                    <a href="https://arbejderen.dk/udland/rekordomsaetning-vaabenfirmaer-har-gyldne-tider/" target="_blank">Læs original artikel</a>
+                <h2>Rekordomsætning: Våbenfirmaer har gyldne tider</h2>
+                <p>Verdens 100 største våbenproducenter omsatte i 2025 for svimlende 766 milliarder dollar, en markant stigning drevet af massiv militarisering. Tal fra fredsforskningsinstituttet SIPRI dokumenterer, at europæiske våbenproducenter oplever tocifret vækst på bekostning af fredelige diplomatiske løsninger og civile budgetter.</p>
+                <div class="links-container">
+                    <a href="https://arbejderen.dk/udland/rekordomsaetning-vaabenfirmaer-har-gyldne-tider/" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 8 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Arbejdsmarked &amp; EU</span>
-                    <span class="source-name">Fagbevægelsens Hovedorganisation</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#8</span>
+                    <span class="badge badge-source">Ingeniøren</span>
+                    <span class="badge badge-cat">Geopolitik & Sikkerhed</span>
                 </div>
-                <h2 class="news-title">Algoritmer under kontrol, arbejdsmiljø og kædeansvar: Her er EU’s bud på bedre job</h2>
-                <p class="news-summary">Europa-Kommissionen har præsenteret et nyt initiativ til styrkelse af lønmodtagerrettigheder. Forslaget indebærer blandt andet kædeansvar, et forbedret arbejdsmiljø og et krav om, at menneskelig kontrol skal være afgørende ved afskedigelser for at dæmme op for vilkårlig algoritmestyring.</p>
-                <div class="news-links">
-                    <a href="https://fho.dk/blog/2026/12/17/algoritmer-arbejdsmiljoe-og-kaedeansvar-her-er-eus-bud-paa-bedre-job/" target="_blank">Læs original artikel</a>
+                <h2>Nye detaljer om Nord Stream-sabotage: Alle fire gasrør blev forsøgt sprængt</h2>
+                <p>Et aktindsigtsnotat fra Energistyrelsen bekræfter for første gang, at sabotørerne planlagde og forsøgte at destruere samtlige fire rørledninger i Østersøen. Oplysningerne kaster nyt lys over sabotageangrebets tekniske udførelse og omfanget af truslen mod den europæiske energiinfrastruktur.</p>
+                <div class="links-container">
+                    <a href="https://ing.dk/artikel/nye-detaljer-om-nord-stream-sabotage-alle-fire-gasroer-blev-forsoegt-spraengt" target="_blank" class="main-link">Læs original artikel</a>
+                    <a href="https://ing.dk/user/login?destination=/" target="_blank" class="ida-login">(Log ind via IDA)</a>
                 </div>
             </article>
 
             <!-- 9 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Sikkerhed &amp; Transport</span>
-                    <span class="source-name">Ingeniøren</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#9</span>
+                    <span class="badge badge-source">TV 2 Nyheder</span>
+                    <span class="badge badge-cat">Politik & Fødevaresikkerhed</span>
                 </div>
-                <h2 class="news-title">Vil stoppe spionage: Biler skal sættes i flytilstand i følsomme områder</h2>
-                <p class="news-summary">EU lægger op til strengere typegodkendelser for moderne biler for at afværge uautoriseret fjernstyring og spionage. Det nye regelsæt skal forpligte fabrikanter til at sikre, at sensorer og netværk kan kobles helt fra, når køretøjerne befinder sig på militære og kritiske anlæg.</p>
-                <div class="news-links">
-                    <a href="https://ing.dk/artikel/vil-stoppe-spionage-biler-skal-saettes-i-flytilstand-i-foelsomme-omraader" target="_blank">Læs original artikel</a>
-                    <a href="https://ing.dk/user/login?destination=/" target="_blank" class="ida-link">(Log ind via IDA)</a>
+                <h2>Et mørklagt ministermøde og et lager fyldt med rotter – nu kommer svarene om kornskandale</h2>
+                <p>Flere tusinde tons korn forurenet med skimmelsvamp og rottelort endte i fødevareforsyningen hos almindelige forbrugere. Nye afdækninger af et fortroligt ministermøde blotlægger de dramatiske døgn, hvor myndigheder og embedsværk svigtede den basale forbrugerbeskyttelse og fødevaresikkerhed.</p>
+                <div class="links-container">
+                    <a href="https://nyheder.tv2.dk/politik/2026-11-09-et-moerklagt-ministermoede-og-et-lager-fyldt-med-rotter-nu-kommer-svarene-om-dramatiske-doegn-i-kornskandale" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 10 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">USA &amp; Retsopgør</span>
-                    <span class="source-name">Avisen Danmark</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#10</span>
+                    <span class="badge badge-source">Arbejderen</span>
+                    <span class="badge badge-cat">Samfund & Ulighed</span>
                 </div>
-                <h2 class="news-title">Repræsentanternes Hus afviser Trump-veto af lov om Epstein-filer</h2>
-                <p class="news-summary">Et flertal i Repræsentanternes Hus har stemt for at underkende Donald Trumps præsidentielle veto mod en lov, der påbyder frigivelse af hidtil hemmeligholdte sagsakter i Jeffrey Epstein-komplekset. Lovforslaget sendes nu videre til afgørelse i Senatet.</p>
-                <div class="news-links">
-                    <a href="https://avisendanmark.dk/udland/repraesentanternes-hus-afviser-trump-veto-af-lov-om-epstein-filer?rss" target="_blank">Læs original artikel</a>
+                <h2>Fattigdommen i Danmark viser sig særligt ved jul, det burde vi skamme os over</h2>
+                <p>Mens det gennemsnitlige julebudget stiger, efterlades titusindvis af lavindkomstfamilier og arbejdsløse i dyb nød og afsavn. Den voksende sociale kløft udstilles brutalt i højtiden, hvor rekordmange må søge julehjælp for at få mad på bordet i et af verdens rigeste samfund.</p>
+                <div class="links-container">
+                    <a href="https://arbejderen.dk/leder/fattigdommen-i-danmark-viser-sig-saerligt-ved-jul-det-burde-vi-skamme-os-over/" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 11 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Politik &amp; Medier</span>
-                    <span class="source-name">TV 2</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#11</span>
+                    <span class="badge badge-source">Altinget</span>
+                    <span class="badge badge-cat">Politik & Retssikkerhed</span>
                 </div>
-                <h2 class="news-title">Medieforlig på trapperne, erfarer TV 2</h2>
-                <p class="news-summary">Forhandlingerne om et nyt nationalt medieforlig er tæt på målstregen. Aftalen ventes blandt andet at tildele DR en ny tv-kanal, samtidig med at regeringen fremsætter en række reviderede public service-krav til TV 2's fremtidige forpligtelser og indhold.</p>
-                <div class="news-links">
-                    <a href="https://nyheder.tv2.dk/politik/2026-12-17-medieforlig-paa-trapperne-erfarer-tv-2" target="_blank">Læs original artikel</a>
+                <h2>Ligestillingsminister nedsætter arbejdsgruppe om stalking</h2>
+                <p>Omkring 100.000 danskere rammes årligt af stalking, ofte med store psykiske og sociale omkostninger til følge. En ny tværfaglig arbejdsgruppe skal nu undersøge de systemiske barrierer, ofrene møder i retssystemet, og komme med konkrete forslag til hurtigere hjælp og stærkere beskyttelse.</p>
+                <div class="links-container">
+                    <a href="https://www.altinget.dk/artikel/ligestillingsminister-nedsaetter-arbejdsgruppe-om-stalking" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 12 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Fødevaresikkerhed &amp; Politik</span>
-                    <span class="source-name">TV 2</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#12</span>
+                    <span class="badge badge-source">Ingeniøren</span>
+                    <span class="badge badge-cat">Energi & Infrastruktur</span>
                 </div>
-                <h2 class="news-title">Et mørklagt ministermøde og et lager fyldt med rotter – nu kommer svarene om dramatiske døgn i kornskandale</h2>
-                <p class="news-summary">En omfattende undersøgelse afdækker begivenhedsforløbet bag en større fødevareskandale, hvor forurenet korn med spor af skadedyr og skimmelsvamp havnede i fødevareproduktionen. Nye aktindsigter belyser myndighedernes håndtering og et fortroligt ministermøde i sagen.</p>
-                <div class="news-links">
-                    <a href="https://nyheder.tv2.dk/politik/2026-11-09-et-moerklagt-ministermoede-og-et-lager-fyldt-med-rotter-nu-kommer-svarene-om-dramatiske-doegn-i-kornskandale" target="_blank">Læs original artikel</a>
+                <h2>Kæmpe plan til 94 mia. kroner skal udbygge elnettet: Her er projekterne i fokus</h2>
+                <p>Energinet lancerer en investeringsplan i milliardklassen med 14 store transmissionsprojekter. Investeringerne skal ruste Danmarks elnet til den grønne omstilling og elektrificeringen, men stiller enorme krav til finansiering, planlægning og prioritering af samfundets energiressourcer over det næste årti.</p>
+                <div class="links-container">
+                    <a href="https://ing.dk/artikel/kaempe-plan-til-94-mia-kroner-skal-udbygge-elnettet-her-er-projekterne-i-fokus" target="_blank" class="main-link">Læs original artikel</a>
+                    <a href="https://ing.dk/user/login?destination=/" target="_blank" class="ida-login">(Log ind via IDA)</a>
                 </div>
             </article>
 
             <!-- 13 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Politik &amp; Ekstremisme</span>
-                    <span class="source-name">Altinget</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#13</span>
+                    <span class="badge badge-source">Version2</span>
+                    <span class="badge badge-cat">Digitale Rettigheder & Jura</span>
                 </div>
-                <h2 class="news-title">Kristoffer Storms rådgiver stopper. Stod i spidsen for racistisk onlinefællesskab</h2>
-                <p class="news-summary">Matthias Victorian fratræder sin stilling som rådgiver i Europa-Parlamentet for MEP Kristoffer Storm. Afgangen finder sted efter afsløringer af hollænderens ledende engagement i et højreekstremt og racistisk internetnetværk.</p>
-                <div class="news-links">
-                    <a href="https://www.altinget.dk/artikel/kristoffer-storms-raadgiver-stopper-stod-i-spidsen-for-racistisk-onlinefaellesskab" target="_blank">Læs original artikel</a>
+                <h2>Kryptering væltede Patricks chikanesag: Nu advarer ekspert om grundlæggende retssikkerhedsproblem</h2>
+                <p>Da en borger blev hængt ud på en anonym hjemmeside, stoppede politiets efterforskning brat på grund af stærk kryptering. Organisationen Digitalt Ansvar advarer om, at retsstaten er sat ud af spil på nettet, hvor ofre for grov digital chikane og udhængning efterlades fuldstændig retsløse.</p>
+                <div class="links-container">
+                    <a href="https://www.version2.dk/artikel/kryptering-vaeltede-patricks-chikanesag-nu-advarer-ekspert-om-grundlaeggende-retssikkerhedsproblem" target="_blank" class="main-link">Læs original artikel</a>
+                    <a href="https://www.version2.dk/user/login?destination=/" target="_blank" class="ida-login">(Log ind via IDA)</a>
                 </div>
             </article>
 
             <!-- 14 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">International Handel</span>
-                    <span class="source-name">DR</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#14</span>
+                    <span class="badge badge-source">DR Nyheder</span>
+                    <span class="badge badge-cat">Økonomi & Samfund</span>
                 </div>
-                <h2 class="news-title">Repræsentanternes Hus stemmer for forbud mod kinesiske biler</h2>
-                <p class="news-summary">Et flertal i det amerikanske Repræsentanternes Hus har godkendt et lovforslag, der sigter mod at forbyde import og salg af kinesisk producerede biler i USA. Forslaget begrundes med hensyn til cybersikkerhed, databeskyttelse og national forsyningssikkerhed.</p>
-                <div class="news-links">
-                    <a href="https://www.dr.dk/nyheder/seneste/repraesentanternes-hus-stemmer-forbud-mod-kinesiske-biler" target="_blank">Læs original artikel</a>
+                <h2>Nationalbanken følger ECB og hæver renten</h2>
+                <p>Danmarks Nationalbank hæver den ledende rente efter en tilsvarende forhøjelse hos Den Europæiske Centralbank for at dæmpe inflationspresset. Rentehoppet rammer boligejere med variabel rente og øger omkostningerne for almindelige familier, der allerede kæmper med høje leveomkostninger.</p>
+                <div class="links-container">
+                    <a href="https://www.dr.dk/nyheder/seneste/nationalbanken-foelger-ecb-og-haever-renten-3" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 15 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Digital Retssikkerhed</span>
-                    <span class="source-name">Version2</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#15</span>
+                    <span class="badge badge-source">Fagbevægelsens Hovedorganisation</span>
+                    <span class="badge badge-cat">Forbruger & Arbejdspladser</span>
                 </div>
-                <h2 class="news-title">Kryptering væltede Patricks chikanesag: Nu advarer ekspert om »grundlæggende retssikkerhedsproblem«</h2>
-                <p class="news-summary">Da Patrick Cakirli blev udsat for grov onlinechikane, måtte politiet opgive efterforskningen på grund af anonymisering og kryptering. Organisationen Digitalt Ansvar advarer om et voksende retssikkerhedsmæssigt tomrum, hvor ofre for digitale overgreb efterlades retsløse.</p>
-                <div class="news-links">
-                    <a href="https://www.version2.dk/artikel/kryptering-vaeltede-patricks-chikanesag-nu-advarer-ekspert-om-grundlaeggende-retssikkerhedsproblem" target="_blank">Læs original artikel</a>
-                    <a href="https://www.version2.dk/user/login?destination=/" target="_blank" class="ida-link">(Log ind via IDA)</a>
+                <h2>Kun 65 ud af en million pakker bliver tjekket: Nu vil EU stramme grebet om netgiganterne</h2>
+                <p>Masseimport af billige varer via kinesiske platforme som Temu og Amazon sker næsten uden kontrol, hvilket truer europæiske arbejdspladser og forbrugersikkerhed. EU-Kommissionen vil skærpe tilsynet for at sikre fair konkurrence, men møder kritik for endnu ikke at pålægge giganterne fuldt importøransvar.</p>
+                <div class="links-container">
+                    <a href="https://fho.dk/blog/2026/12/17/kun-65-ud-af-en-million-pakker-bliver-tjekket-nu-vil-eu-stramme-grebet-om-netgiganterne/" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 16 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Ligestilling &amp; Tryghed</span>
-                    <span class="source-name">Altinget</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#16</span>
+                    <span class="badge badge-source">Altinget</span>
+                    <span class="badge badge-cat">Politik & Ekstremisme</span>
                 </div>
-                <h2 class="news-title">Ligestillingsminister nedsætter arbejdsgruppe om stalking</h2>
-                <p class="news-summary">Omkring 100.000 danskere rammes årligt af stalking. Ligestillingsministeriet nedsætter nu en tværgående arbejdsgruppe, som skal kortlægge de berørtes udfordringer og afdække mangler i den eksisterende støtte og lovgivning over for ofrene.</p>
-                <div class="news-links">
-                    <a href="https://www.altinget.dk/artikel/ligestillingsminister-nedsaetter-arbejdsgruppe-om-stalking" target="_blank">Læs original artikel</a>
+                <h2>Kristoffer Storms rådgiver stopper: Stod i spidsen for racistisk onlinefællesskab</h2>
+                <p>Matthias Victorian fratræder sin stilling som rådgiver i Europa-Parlamentet for den danske EU-parlamentariker Kristoffer Storm. Afgangen sker efter afsløringer af, at den hollandske rådgiver har ledet et højreekstremt og racistisk onlinenetværk.</p>
+                <div class="links-container">
+                    <a href="https://www.altinget.dk/artikel/kristoffer-storms-raadgiver-stopper-stod-i-spidsen-for-racistisk-onlinefaellesskab" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 17 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Forsvar &amp; Teknologi</span>
-                    <span class="source-name">Ingeniøren</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#17</span>
+                    <span class="badge badge-source">Ingeniøren</span>
+                    <span class="badge badge-cat">Teknologi & Overvågning</span>
                 </div>
-                <h2 class="news-title">Danmarks massive dronefokus kan sende os i armene på Musk: »Russerne har udviklet stærke modtræk«</h2>
-                <p class="news-summary">Det danske forsvars intensiverede satsning på ubemandede droner risikerer at forstærke afhængigheden af Elon Musks satellitsystem Starlink. Eksperter gør opmærksom på både teknologiske sårbarheder og russiske jamming-kapaciteter høstet fra erfaringerne i Ukraine.</p>
-                <div class="news-links">
-                    <a href="https://ing.dk/artikel/danmarks-massive-dronefokus-kan-sende-os-i-armene-paa-musk-russerne-har-udviklet-staerke-modtraek" target="_blank">Læs original artikel</a>
-                    <a href="https://ing.dk/user/login?destination=/" target="_blank" class="ida-link">(Log ind via IDA)</a>
+                <h2>Vil stoppe spionage: Biler skal sættes i flytilstand i følsomme områder</h2>
+                <p>For at imødegå risikoen for udenlandsk spionage og fjernstyring foreslår EU skærpede regler for typegodkendelse af moderne forbundne biler. Kravet indebærer, at kameraer og sensorer skal kunne deaktiveres automatisk i nærheden af militære anlæg og samfundskritisk infrastruktur.</p>
+                <div class="links-container">
+                    <a href="https://ing.dk/artikel/vil-stoppe-spionage-biler-skal-saettes-i-flytilstand-i-foelsomme-omraader" target="_blank" class="main-link">Læs original artikel</a>
+                    <a href="https://ing.dk/user/login?destination=/" target="_blank" class="ida-login">(Log ind via IDA)</a>
                 </div>
             </article>
 
             <!-- 18 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Kriminalitet &amp; Terror</span>
-                    <span class="source-name">TV 2</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#18</span>
+                    <span class="badge badge-source">Avisen Danmark</span>
+                    <span class="badge badge-cat">Sundhed & Erhverv</span>
                 </div>
-                <h2 class="news-title">21-årig mand tiltales for at fremme terror på TikTok og WhatsApp</h2>
-                <p class="news-summary">En 21-årig mand er blevet formelt tiltalt for udbredelse og fremme af terrorpropaganda via sociale medieplatforme som TikTok og krypterede beskedtjenester som WhatsApp. Retssagen er berammet til behandling ved Københavns Byret til februar.</p>
-                <div class="news-links">
-                    <a href="https://nyheder.tv2.dk/krimi/2026-12-17-21-aarig-mand-tiltales-for-at-fremme-terror-paa-tiktok-og-whatsapp" target="_blank">Læs original artikel</a>
+                <h2>Novos næste vægttabshåb får grønt lys i USA</h2>
+                <p>De amerikanske sundhedsmyndigheder har godkendt Novo Nordisks nye lægemiddel, Glemway, som ventes på markedet i USA allerede i januar. Godkendelsen udgør en vigtig milepæl for medicinalgiganten og åbner for nye behandlingsmuligheder mod overvægt og livsstilssygdomme.</p>
+                <div class="links-container">
+                    <a href="https://avisendanmark.dk/erhverv/novos-naeste-vaegttabshaab-faar-groent-lys-i-usa?rss" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 19 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Socialpolitik &amp; Børn</span>
-                    <span class="source-name">Altinget</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#19</span>
+                    <span class="badge badge-source">Altinget</span>
+                    <span class="badge badge-cat">Social & Politik</span>
                 </div>
-                <h2 class="news-title">Socialministeren udpeger ny formand for Børnerådet</h2>
-                <p class="news-summary">Socialminister Monika Rubin har udnævnt speciallæge og forfatter Imran Rashid til ny formand for Børnerådet. Udnævnelsen bringer et særligt fokus på børns og unges trivsel, skærmvaner og mentale sundhed i rådets fremtidige arbejde.</p>
-                <div class="news-links">
-                    <a href="https://www.altinget.dk/artikel/socialministeren-udpeger-ny-formand-for-boerneraadet" target="_blank">Læs original artikel</a>
+                <h2>Socialministeren udpeger ny formand for Børnerådet</h2>
+                <p>Speciallæge og forfatter Imran Rashid er af socialminister Monika Rubin blevet udnævnt til formand for Børnerådet. Udnævnelsen skal styrke rådets fokus på børns mentale trivsel, skærmvaner og sociale rettigheder i en accelererende digital virkelighed.</p>
+                <div class="links-container">
+                    <a href="https://www.altinget.dk/artikel/socialministeren-udpeger-ny-formand-for-boerneraadet" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
 
             <!-- 20 -->
-            <article class="news-item">
-                <div class="news-meta">
-                    <span class="badge">Ulykker &amp; Katastrofer</span>
-                    <span class="source-name">DR</span>
+            <article class="news-card">
+                <div class="news-header">
+                    <span class="news-rank">#20</span>
+                    <span class="badge badge-source">DR Nyheder</span>
+                    <span class="badge badge-cat">Udland & Katastrofer</span>
                 </div>
-                <h2 class="news-title">Mindst 13 omkommet i mudderskred i Peru</h2>
-                <p class="news-summary">Et voldsomt mudderskred har kostet mindst 13 mennesker livet i Peru efter vedvarende kraftige regnskyl i området. Redningsmandskab arbejder under vanskelige vilkår med at bjærge omkomne og yde bistand til de mange lokale beboere, der har mistet deres hjem.</p>
-                <div class="news-links">
-                    <a href="https://www.dr.dk/nyheder/seneste/mindst-13-omkommet-i-mudderskred-i-peru" target="_blank">Læs original artikel</a>
+                <h2>Mindst 13 omkommet i mudderskred i Peru</h2>
+                <p>Voldsomme regnskyl har udløst et omfattende mudderskred i Peru, hvor mindst 13 mennesker har mistet livet. Lokale redningsmandskaber arbejder under vanskelige forhold for at finde overlevende og hjælpe de mange evakuerede familier i det hårdt ramte lokalsamfund.</p>
+                <div class="links-container">
+                    <a href="https://www.dr.dk/nyheder/seneste/mindst-13-omkommet-i-mudderskred-i-peru" target="_blank" class="main-link">Læs original artikel</a>
                 </div>
             </article>
         </main>
@@ -421,9 +429,9 @@
 
     <section style="max-width:800px; margin:30px auto; padding:0 15px; font-family:system-ui, -apple-system, sans-serif;">
       <details style="background:#f4f4f4; padding:15px; border-radius:8px; border:1px solid #ddd;">
-        <summary style="cursor:pointer; font-weight:bold; font-size:1.1em;">Se alle 100 unikke overskrifter fra alle kilder</summary>
+        <summary style="cursor:pointer; font-weight:bold; font-size:1.1em;">Se alle 102 unikke overskrifter fra alle kilder</summary>
         <ul style="margin-top:15px; padding-left:20px; line-height:1.5;">
-          <li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/del-i-en-milliardboede-som-ingen-tilsyneladende-skal-maerke/" target="_blank">Del I: En milliardbøde, som ingen tilsyneladende skal mærke</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/indland/danmark-har-i-aarevis-modtaget-flere-hundrede-flygtninge-fra-rwanda/" target="_blank">Danmark har i årevis modtaget flere hundrede flygtninge fra Rwanda</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/leder/fattigdommen-i-danmark-viser-sig-saerligt-ved-jul-det-burde-vi-skamme-os-over/" target="_blank">Fattigdommen i Danmark viser sig særligt ved jul, det burde vi skamme os over</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/udland/rekordomsaetning-vaabenfirmaer-har-gyldne-tider/" target="_blank">Rekordomsætning: Våbenfirmaer har gyldne tider</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/udland/knuste-droemme-fra-kampen-mod-apartheid-sydafrikanske-fagforeningsledere-fortaeller/" target="_blank">Knuste drømme fra kampen mod apartheid: Sydafrikanske fagforeningsledere tager ordet</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/dca-aftalerne-kernevaabenparaplyens-sigte-og-kampen-for-en-kernevaabenfri-nordisk-region/" target="_blank">DCA-aftalerne, kernevåbenparaplyens sigte og kampen for en kernevåbenfri nordisk region</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/stol-ikke-paa-den-48-amerikanske-praesident-kraev-i-stedet-den-zionistiske-krigsmaskine-blokeret-og-smadret/" target="_blank">Stol ikke på den 48. amerikanske præsident – kræv i stedet den zionistiske krigsmaskine blokeret og smadret</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/udland/efter-valget-i-brasilien-markedsindroemmelser-er-en-opskrift-paa-katastrofe/" target="_blank">Efter valget i Brasilien: Markedsindrømmelser er en opskrift på katastrofe</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/kultur/herskab-og-tjenestefolk-i-pakistan/" target="_blank">Herskab og tjenestefolk i Pakistan</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/lad-nattehimlen-vaere-i-fred/" target="_blank">Lad nattehimlen være i fred</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/algoritmer-arbejdsmiljoe-og-kaedeansvar-her-er-eus-bud-paa-bedre-job/" target="_blank">Algoritmer under kontrol, arbejdsmiljø og kædeansvar: Her er EU’s bud på bedre job</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/fh-kommission-er-historisk-mulighed-for-retfaerdig-pension-og-trygt-arbejdsliv/" target="_blank">FH: Kommission er historisk mulighed for retfærdig pension og trygt arbejdsliv</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/kun-65-ud-af-en-million-pakker-bliver-tjekket-nu-vil-eu-stramme-grebet-om-netgiganterne/" target="_blank">Kun 65 ud af en million pakker bliver tjekket: Nu vil EU stramme grebet om netgiganterne</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/over-100-000-konflikter-loeses-hvert-aar-det-er-den-danske-model-i-praksis/" target="_blank">Over 100.000 konflikter løses hvert år: Det er den danske model i praksis</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/16/dansk-metal-og-fh-til-krifa-formand-det-er-meget-sigende-at-du-sammenligner-os-med-daglivarekaeder/" target="_blank">Dansk Metal og FH til Krifa-formand: “Det er meget sigende, at du sammenligner os med dagligvarekæder”</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/16/morten-skov-christiansen-danmark-skal-vaere-verdensfoerende-i-at-bruge-kunstig-intelligens-paa-arbejdet-det-kraever-at-de-ansatte-inddrages/" target="_blank">Morten Skov: Danmark skal udvikle AI sammen med lønmodtagerne</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/15/fh-regeringen-slaar-fast-at-der-er-forskel-paa-fagforeninger/" target="_blank">FH: Regeringen slår fast, at der er forskel på fagforeninger</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/10/fh-og-3f-bragte-de-centrale-parter-sammen-til-debat-om-eus-28-regime/" target="_blank">FH og 3F bragte de centrale parter sammen til debat om EU’s 28. regime</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/10/fh-roser-vigtige-forbedringer-af-tidlig-pension/" target="_blank">FH roser vigtige forbedringer af Tidlig Pension</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/10/nye-retningslinjer-skal-tage-stoerre-hensyn-til-loenmodtagerne-ved-virksomhedsfusioner/" target="_blank">Nye retningslinjer skal tage større hensyn til lønmodtagerne ved virksomhedsfusioner</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/ligestillingsminister-nedsaetter-arbejdsgruppe-om-stalking" target="_blank">Ligestillingsminister nedsætter arbejdsgruppe om stalking</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/socialministeren-udpeger-ny-formand-for-boerneraadet" target="_blank">Socialministeren udpeger ny formand for Børnerådet</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/anette-novak-bliver-chefredaktoer-for-altinget-sverige" target="_blank">Ny chefredaktør for Altinget Sverige</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/nomineringerne-til-dette-aars-cavlingpris-er-landet" target="_blank">Nomineringerne til dette års Cavlingpris er landet</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/socialdemokratiet-rokerer-i-ordfoererskaberne" target="_blank">Socialdemokratiet rokerer i ordførerskaber</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/nyligt-afgaaet-overvismand-bliver-formand-for-ny-kommission" target="_blank">Nyligt afgået overvismand bliver formand for ny kommission</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/kristoffer-storms-raadgiver-stopper-stod-i-spidsen-for-racistisk-onlinefaellesskab" target="_blank">Kristoffer Storms rådgiver stopper. Stod i spidsen for racistisk onlinefællesskab</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/altinget-erfarer-carl-johan-dalgaard-bliver-formand-for-hoejprofileret-kommission" target="_blank">Altinget erfarer: Carl-Johan Dalgaard bliver formand for højprofileret kommission</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/mohammad-rona-har-selv-maerket-den-sociale-kontrol-der-faar-moderate-muslimer-til-at-tie" target="_blank">Mohammad Rona har selv mærket den sociale kontrol, der får moderate muslimer til at tie</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/nu-skal-regeringens-prestigeprojekt-goere-op-med-bikinimedicin-ikke-alle-er-lige-begejstrede" target="_blank">Nu skal regeringens prestigeprojekt gøre op med &quot;bikinimedicin&quot;. Ikke alle er lige begejstrede</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/groennegaard-et-toerklaedeforbud-loeser-et-problem-der-ikke-findes" target="_blank">Grønnegård: Et tørklædeforbud løser et problem, der ikke findes</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/theta-vil-alt-det-rigtige-undtagen-at-faa-mig-til-at-blive-haengende" target="_blank">Theta vil alt det rigtige. Undtagen at få mig til at blive hængende</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/670-udraabstegn-russisk-i-skolen-og-forbud-mod-regnbueflag-her-er-det-program-som-afd-vil-gennemfoere" target="_blank">670 udråbstegn, russisk i skolen og forbud mod regnbueflag: Her er det program, som AfD vil gennemføre</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/morsoe-finder-kommunaldirektoer-i-lemvig" target="_blank">Morsø finder kommunaldirektør i Lemvig</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/df-ansaetter-laer-som-presseansvarlig" target="_blank">DF ansætter LA&#x27;er som presseansvarlig</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/kaempe-plan-til-94-mia-kroner-skal-udbygge-elnettet-her-er-projekterne-i-fokus" target="_blank">Kæmpe plan til 94 mia. kroner skal udbygge elnettet: Her er projekterne i fokus</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/vil-stoppe-spionage-biler-skal-saettes-i-flytilstand-i-foelsomme-omraader" target="_blank">Vil stoppe spionage: Biler skal sættes i flytilstand i følsomme områder</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/store-batterier-rykker-ud-paa-markerne-skal-taemme-ustyrlige-udsving-i-elpriserne" target="_blank">Store batterier rykker ud på markerne: Skal tæmme ustyrlige udsving i elpriserne</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/danmarks-massive-dronefokus-kan-sende-os-i-armene-paa-musk-russerne-har-udviklet-staerke-modtraek" target="_blank">Danmarks massive dronefokus kan sende os i armene på Musk: »Russerne har udviklet stærke modtræk«</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/kandidat-til-aarets-bil-dumper-sikkerhedstjek-fdm-fraraader-koebe-renaults-lille-elbil" target="_blank">Kandidat til Årets Bil dumper sikkerhedstjek: FDM fraråder at købe Renaults lille elbil</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/nye-detaljer-om-nord-stream-sabotage-alle-fire-gasroer-blev-forsoegt-spraengt" target="_blank">Nye detaljer om Nord Stream-sabotage: Alle fire gasrør blev forsøgt sprængt</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/her-er-lynopladerne-ledige-i-juledagene-og-andre-gode-raad-til-elbilejere" target="_blank">Her er lynopladerne ledige i juledagene – og andre gode råd til elbilejere</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/rusland-vil-likvidere-ledere-i-forsvarsindustrien-stefan-staar-allerede-paa-putins-doedsliste" target="_blank">Rusland vil likvidere ledere i forsvarsindustrien: Stefan står allerede på Putins dødsliste</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/saa-kom-lovforslaget-om-sproejteforbud-bekymring-erstatninger-haandhaevelse-og-oevrig-forurening-af" target="_blank">Så kom lovforslaget om sprøjteforbud: Bekymring for erstatninger, håndhævelse og øvrig forurening af drikkevandet</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/partier-vil-smide-techgigant-ud-efter-ai-forsoeg-med-danske-sundhedsdata" target="_blank">Partier vil smide techgigant ud efter AI-forsøg med danske sundhedsdata</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/holdning/kaere-rigsrevision-kulegrav-vejdirektoratets-dyre-hukommelsestab-ved-limfjorden" target="_blank">Leder: Kære Rigsrevision. Kulegrav Vejdirektoratets dyre hukommelsestab ved Limfjorden</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/ny-energinet-topchef-vil-presse-mere-ud-af-elnettet-vi-skal-bygge-meget-mere-meget-hurtigere" target="_blank">Ny Energinet-topchef vil presse mere ud af elnettet: »Vi skal bygge meget mere, meget hurtigere«</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/vestsjaelland-faar-110-nye-soeer-men-foerst-skal-fosfor-bombe-ryddes-af-vejen" target="_blank">Vestsjælland får 110 nye søer: Men først skal fosfor-bombe ryddes af vejen</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/vinden-flaaede-deres-solceller-af-traileren-nu-er-ivaerksaettere-klar-til-tjene-paa-doegnets-dyreste" target="_blank">Vinden flåede deres solceller af traileren: Nu er iværksættere klar til at tjene på døgnets dyreste timer</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/efter-gigantisk-cpr-tyveri-her-skal-danske-myndigheder-rydde-op" target="_blank">Efter gigantisk CPR-tyveri: Her skal danske myndigheder rydde op</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/kryptering-vaeltede-patricks-chikanesag-nu-advarer-ekspert-om-grundlaeggende-retssikkerhedsproblem" target="_blank">Kryptering væltede Patricks chikanesag: Nu advarer ekspert om »grundlæggende retssikkerhedsproblem«</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/hvorfor-kan-la-ikke-lide-theta" target="_blank">Blogindlæg: Hvorfor kan LA ikke lide Theta ?</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/paradoksalt-comeback-klassisk-computerchip-vender-staerkt-tilbage" target="_blank">Paradoksalt comeback: Klassisk computerchip vender stærkt tilbage</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/nye-tal-afsloerer-datacentre-vokser-i-koeen-til-elnettet" target="_blank">Nye tal afslører: Datacentre vokser i køen til elnettet</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/cpr-systemet-ramt-af-nyt-massivt-angreb-nyt-system-kan-tage-aarevis-udvikle" target="_blank">CPR-systemet ramt af nyt »massivt« angreb: Nyt system kan tage årevis at udvikle</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/saadan-opstod-panikken-om-kvantecomputere-og-vores-kryptering" target="_blank">Sådan opstod panikken om kvantecomputere og vores kryptering</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/mikrofilms-genkomst" target="_blank">Blogindlæg: Mikrofilms genkomst</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/saadan-tackler-vi-udvikling-med-agenter-praktiske-erfaringer-fra-frontlinjen" target="_blank">Vidensindlæg: Sådan tackler vi udvikling med agenter: Praktiske erfaringer fra frontlinjen</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/theta-kom-flyvende-fra-start-ekspert-peger-paa-en-ting-der-kan-afgoere-platformens-succes" target="_blank">Theta kom flyvende fra start: Ekspert peger på én ting, der kan afgøre platformens succes</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/massevis-af-angreb-mod-danmark-efter-alvorlig-microsoft-saarbarhed-hvis-det-her-ikke-er-en-ulv-saa" target="_blank">Massevis af angreb mod Danmark efter alvorlig Microsoft-sårbarhed: »Hvis det her ikke er en ulv, så ved jeg ikke, hvad er«</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/ny-ungdomsuddannelse-koster-ekstra-it-regning-paa-over-300-millioner" target="_blank">Ny ungdomsuddannelse koster ekstra it-regning på over 300 millioner</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/hoert-spaf" target="_blank">Blogindlæg: Hørt Spaf!</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/mindst-13-omkommet-i-mudderskred-i-peru" target="_blank">Mindst 13 omkommet i mudderskred i Peru</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/repraesentanternes-hus-stemmer-forbud-mod-kinesiske-biler" target="_blank">Repræsentanternes Hus stemmer for forbud mod kinesiske biler</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/nationalbanken-foelger-ecb-og-haever-renten-3" target="_blank">Nationalbanken følger ECB og hæver renten</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/formodet-bagmand-i-narkosag-udleveret-fra-dubai-og-varetaegtsfaengslet" target="_blank">Formodet bagmand i narkosag udleveret fra Dubai og varetægtsfængslet</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/lidl-tilbagekalder-aender" target="_blank">Lidl tilbagekalder ænder</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/21-aarig-tiltalt-fremme-terror-paa-sociale-medier" target="_blank">21-årig tiltalt for at fremme terror på sociale medier</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/flere-anholdt-efter-knivstikkeri-i-nysted-paa-lolland" target="_blank">Flere anholdt efter knivstikkeri i Nysted på Lolland</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/ecb-haever-renten" target="_blank">ECB hæver renten</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/imran-rashid-er-ny-formand-boerneraadet" target="_blank">Imran Rashid er ny formand for Børnerådet</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/til-februar-bliver-de-foerste-spadestik-taget-til-koebenhavns-nye-metrolinje" target="_blank">Til februar bliver de første spadestik taget til Københavns nye metrolinje</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/eu-vedtager-den-22-sanktionspakke-mod-rusland" target="_blank">EU vedtager den 22. sanktionspakke mod Rusland</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/fire-historier-er-nomineret-til-cavlingprisen" target="_blank">Fire historier er nomineret til Cavlingprisen</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/filippinernes-vicepraesident-fundet-skyldig-ved-rigsret" target="_blank">Filippinernes vicepræsident fundet skyldig ved rigsret</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/nyt-stenrev-har-paa-et-aar-skabt-liv-paa-havbunden" target="_blank">Nyt stenrev har på et år skabt liv på havbunden</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/tv-2-bliver-medejer-af-ritzau" target="_blank">TV 2 bliver medejer af Ritzau</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/danmark/egon-olsens-bowlerhat-faar-hammerslag-paa-95-000-kroner?rss" target="_blank">Egon Olsens bowlerhat får hammerslag på 95.000 kroner</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/udland/justitsminister-vil-foere-til-retssag-hvis-trumps-veto-af-epstein-lov-afvises?rss" target="_blank">Justitsminister: Vil føre til retssag hvis Trumps veto af Epstein-lov afvises</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/danmark/influenza-ventes-at-ramme-flere-hen-over-julen?rss" target="_blank">Influenza ventes at ramme flere hen over julen</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/krimi/tre-teenagere-sigtes-for-at-svindle-aeldre-borgere-i-sorg?rss" target="_blank">Tre teenagere sigtes for at svindle ældre borgere i sorg</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/krimi/sigtet-for-drabsforsoeg-i-korskaerparken-nu-bliver-30-aarig-udleveret-fra-tyskland?rss" target="_blank">Sigtet for drabsforsøg i Korskærparken: Nu bliver 30-årig udleveret fra Tyskland</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/krimi/34-aarig-mand-udleveres-fra-dubai-i-omfattende-narkosag?rss" target="_blank">34-årig mand udleveres fra Dubai i omfattende narkosag</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/udland/repraesentanternes-hus-afviser-trump-veto-af-lov-om-epstein-filer?rss" target="_blank">Repræsentanternes Hus afviser Trump-veto af lov om Epstein-filer</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/danmark/and-tilbagekaldes-risiko-for-giftige-froe-eller-salmonella?rss" target="_blank">And tilbagekaldes: Risiko for giftige frø eller salmonella</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-16-sovemedicin-bliver-udskrevet-i-stor-stil-men-eksperter-tvivler-paa-effekt" target="_blank">Sovemedicin bliver udskrevet i stor stil, men eksperter tvivler på effekt</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/penge/2026-12-17-ny-liste-afsloerer-store-forskelle-i-danskernes-tilfredshed-med-forsikringsselskaber" target="_blank">Ny liste afslører store forskelle i danskernes tilfredshed med forsikringsselskaber</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/krimi/2026-12-17-21-aarig-mand-tiltales-for-at-fremme-terror-paa-tiktok-og-whatsapp" target="_blank">21-årig mand tiltales for at fremme terror på TikTok og WhatsApp</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/politik/2026-11-09-et-moerklagt-ministermoede-og-et-lager-fyldt-med-rotter-nu-kommer-svarene-om-dramatiske-doegn-i-kornskandale" target="_blank">Et mørklagt ministermøde og et lager fyldt med rotter – nu kommer svarene om dramatiske døgn i kornskandale</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/krimi/2026-12-17-politiet-advarer-om-risiko-for-haelervarer-paa-gensalgsplatforme" target="_blank">Politiet advarer om risiko for hælervarer på gensalgsplatforme</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-dao-parat-til-julekaos-nu-er-det-sidste-chance-for-at-sende-julekort" target="_blank">Dao parat til julekaos – nu er det sidste chance for at sende julekort</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/politik/2026-12-17-medieforlig-paa-trapperne-erfarer-tv-2" target="_blank">Medieforlig på trapperne, erfarer TV 2</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-mobilepay-advarer-om-svindelbeskeder" target="_blank">MobilePay advarer om svindelbeskeder</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/krimi/2026-12-17-sorg-svindlere-anholdt-for-svindel-efter-doedsannoncer" target="_blank">Sorg-svindlere anholdt for svindel efter dødsannoncer</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/udland/2026-12-16-deres-maend-lod-fremmede-voldtage-dem-i-smug-nu-tegner-der-sig-et-uhyggeligt-moenster" target="_blank">Deres mænd lod fremmede voldtage dem i smug – nu tegner der sig et uhyggeligt mønster</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/udland/2026-12-17-trump-kritiseret-talkshow-med-jimmy-kimmel-fortsaetter-til-2028" target="_blank">Trump-kritiseret talkshow med Jimmy Kimmel fortsætter til 2028</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/trafik/2026-12-15-dsbs-forsinkelser-koster-et-milliardbeloeb-viser-nye-beregninger" target="_blank">DSB&#x27;s forsinkelser koster et milliardbeløb, viser nye beregninger</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/udland/2026-12-16-slyngler-i-smoking-udstiller-putins-flirt-med-trump" target="_blank">&quot;Slyngler i smoking&quot; udstiller Putins flirt med Trump</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-16-dansk-pige-traekker-meta-i-retten" target="_blank">Dansk pige trækker Meta i retten</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/politik/2026-12-16-kontroversiel-medie-lov-ventes-vedtaget-torsdag" target="_blank">Kontroversiel medie-lov ventes vedtaget torsdag</a></li>
+          <li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/del-i-en-milliardboede-som-ingen-tilsyneladende-skal-maerke/" target="_blank">Del I: En milliardbøde, som ingen tilsyneladende skal mærke</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/indland/danmark-har-i-aarevis-modtaget-flere-hundrede-flygtninge-fra-rwanda/" target="_blank">Danmark har i årevis modtaget flere hundrede flygtninge fra Rwanda</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/leder/fattigdommen-i-danmark-viser-sig-saerligt-ved-jul-det-burde-vi-skamme-os-over/" target="_blank">Fattigdommen i Danmark viser sig særligt ved jul, det burde vi skamme os over</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/udland/rekordomsaetning-vaabenfirmaer-har-gyldne-tider/" target="_blank">Rekordomsætning: Våbenfirmaer har gyldne tider</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/udland/knuste-droemme-fra-kampen-mod-apartheid-sydafrikanske-fagforeningsledere-fortaeller/" target="_blank">Knuste drømme fra kampen mod apartheid: Sydafrikanske fagforeningsledere tager ordet</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/dca-aftalerne-kernevaabenparaplyens-sigte-og-kampen-for-en-kernevaabenfri-nordisk-region/" target="_blank">DCA-aftalerne, kernevåbenparaplyens sigte og kampen for en kernevåbenfri nordisk region</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/stol-ikke-paa-den-48-amerikanske-praesident-kraev-i-stedet-den-zionistiske-krigsmaskine-blokeret-og-smadret/" target="_blank">Stol ikke på den 48. amerikanske præsident – kræv i stedet den zionistiske krigsmaskine blokeret og smadret</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/udland/efter-valget-i-brasilien-markedsindroemmelser-er-en-opskrift-paa-katastrofe/" target="_blank">Efter valget i Brasilien: Markedsindrømmelser er en opskrift på katastrofe</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/kultur/herskab-og-tjenestefolk-i-pakistan/" target="_blank">Herskab og tjenestefolk i Pakistan</a></li><li style="margin-bottom:6px;"><strong>[Arbejderen]</strong> <a href="https://arbejderen.dk/debat/lad-nattehimlen-vaere-i-fred/" target="_blank">Lad nattehimlen være i fred</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/algoritmer-arbejdsmiljoe-og-kaedeansvar-her-er-eus-bud-paa-bedre-job/" target="_blank">Algoritmer under kontrol, arbejdsmiljø og kædeansvar: Her er EU’s bud på bedre job</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/fh-kommission-er-historisk-mulighed-for-retfaerdig-pension-og-trygt-arbejdsliv/" target="_blank">FH: Kommission er historisk mulighed for retfærdig pension og trygt arbejdsliv</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/kun-65-ud-af-en-million-pakker-bliver-tjekket-nu-vil-eu-stramme-grebet-om-netgiganterne/" target="_blank">Kun 65 ud af en million pakker bliver tjekket: Nu vil EU stramme grebet om netgiganterne</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/17/over-100-000-konflikter-loeses-hvert-aar-det-er-den-danske-model-i-praksis/" target="_blank">Over 100.000 konflikter løses hvert år: Det er den danske model i praksis</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/16/dansk-metal-og-fh-til-krifa-formand-det-er-meget-sigende-at-du-sammenligner-os-med-daglivarekaeder/" target="_blank">Dansk Metal og FH til Krifa-formand: “Det er meget sigende, at du sammenligner os med dagligvarekæder”</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/16/morten-skov-christiansen-danmark-skal-vaere-verdensfoerende-i-at-bruge-kunstig-intelligens-paa-arbejdet-det-kraever-at-de-ansatte-inddrages/" target="_blank">Morten Skov: Danmark skal udvikle AI sammen med lønmodtagerne</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/15/fh-regeringen-slaar-fast-at-der-er-forskel-paa-fagforeninger/" target="_blank">FH: Regeringen slår fast, at der er forskel på fagforeninger</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/10/fh-og-3f-bragte-de-centrale-parter-sammen-til-debat-om-eus-28-regime/" target="_blank">FH og 3F bragte de centrale parter sammen til debat om EU’s 28. regime</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/10/fh-roser-vigtige-forbedringer-af-tidlig-pension/" target="_blank">FH roser vigtige forbedringer af Tidlig Pension</a></li><li style="margin-bottom:6px;"><strong>[Fagbevægelsens Hovedorganisation]</strong> <a href="https://fho.dk/blog/2026/12/10/nye-retningslinjer-skal-tage-stoerre-hensyn-til-loenmodtagerne-ved-virksomhedsfusioner/" target="_blank">Nye retningslinjer skal tage større hensyn til lønmodtagerne ved virksomhedsfusioner</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/ny-kommission-skal-indfri-svaere-valgloefter-altinget-redaktoer-peger-paa-spraengfarligt-dilemma" target="_blank">Ny kommission skal indfri svære valgløfter: Altinget-redaktør peger på sprængfarligt dilemma</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/ligestillingsminister-nedsaetter-arbejdsgruppe-om-stalking" target="_blank">Ligestillingsminister nedsætter arbejdsgruppe om stalking</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/socialministeren-udpeger-ny-formand-for-boerneraadet" target="_blank">Socialministeren udpeger ny formand for Børnerådet</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/anette-novak-bliver-chefredaktoer-for-altinget-sverige" target="_blank">Ny chefredaktør for Altinget Sverige</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/nomineringerne-til-dette-aars-cavlingpris-er-landet" target="_blank">Nomineringerne til dette års Cavlingpris er landet</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/socialdemokratiet-rokerer-i-ordfoererskaberne" target="_blank">Socialdemokratiet rokerer i ordførerskaber</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/nyligt-afgaaet-overvismand-bliver-formand-for-ny-kommission" target="_blank">Nyligt afgået overvismand bliver formand for ny kommission</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/kristoffer-storms-raadgiver-stopper-stod-i-spidsen-for-racistisk-onlinefaellesskab" target="_blank">Kristoffer Storms rådgiver stopper. Stod i spidsen for racistisk onlinefællesskab</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/altinget-erfarer-carl-johan-dalgaard-bliver-formand-for-hoejprofileret-kommission" target="_blank">Altinget erfarer: Carl-Johan Dalgaard bliver formand for højprofileret kommission</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/mohammad-rona-har-selv-maerket-den-sociale-kontrol-der-faar-moderate-muslimer-til-at-tie" target="_blank">Mohammad Rona har selv mærket den sociale kontrol, der får moderate muslimer til at tie</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/nu-skal-regeringens-prestigeprojekt-goere-op-med-bikinimedicin-ikke-alle-er-lige-begejstrede" target="_blank">Nu skal regeringens prestigeprojekt gøre op med &quot;bikinimedicin&quot;. Ikke alle er lige begejstrede</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/groennegaard-et-toerklaedeforbud-loeser-et-problem-der-ikke-findes" target="_blank">Grønnegård: Et tørklædeforbud løser et problem, der ikke findes</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/theta-vil-alt-det-rigtige-undtagen-at-faa-mig-til-at-blive-haengende" target="_blank">Theta vil alt det rigtige. Undtagen at få mig til at blive hængende</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/670-udraabstegn-russisk-i-skolen-og-forbud-mod-regnbueflag-her-er-det-program-som-afd-vil-gennemfoere" target="_blank">670 udråbstegn, russisk i skolen og forbud mod regnbueflag: Her er det program, som AfD vil gennemføre</a></li><li style="margin-bottom:6px;"><strong>[Altinget]</strong> <a href="https://www.altinget.dk/artikel/morsoe-finder-kommunaldirektoer-i-lemvig" target="_blank">Morsø finder kommunaldirektør i Lemvig</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/laes-magasinet-aaret-rundt-0" target="_blank">Læs magasinet Året Rundt</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/kan-du-tippe-13-rigtige-om-2027-saa-kan-du-vinde-roedvin" target="_blank">Kan du tippe 13 rigtige om 2027? Så kan du vinde rødvin</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/kaempe-plan-til-94-mia-kroner-skal-udbygge-elnettet-her-er-projekterne-i-fokus" target="_blank">Kæmpe plan til 94 mia. kroner skal udbygge elnettet: Her er projekterne i fokus</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/vil-stoppe-spionage-biler-skal-saettes-i-flytilstand-i-foelsomme-omraader" target="_blank">Vil stoppe spionage: Biler skal sættes i flytilstand i følsomme områder</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/store-batterier-rykker-ud-paa-markerne-skal-taemme-ustyrlige-udsving-i-elpriserne" target="_blank">Store batterier rykker ud på markerne: Skal tæmme ustyrlige udsving i elpriserne</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/danmarks-massive-dronefokus-kan-sende-os-i-armene-paa-musk-russerne-har-udviklet-staerke-modtraek" target="_blank">Danmarks massive dronefokus kan sende os i armene på Musk: »Russerne har udviklet stærke modtræk«</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/kandidat-til-aarets-bil-dumper-sikkerhedstjek-fdm-fraraader-koebe-renaults-lille-elbil" target="_blank">Kandidat til Årets Bil dumper sikkerhedstjek: FDM fraråder at købe Renaults lille elbil</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/nye-detaljer-om-nord-stream-sabotage-alle-fire-gasroer-blev-forsoegt-spraengt" target="_blank">Nye detaljer om Nord Stream-sabotage: Alle fire gasrør blev forsøgt sprængt</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/her-er-lynopladerne-ledige-i-juledagene-og-andre-gode-raad-til-elbilejere" target="_blank">Her er lynopladerne ledige i juledagene – og andre gode råd til elbilejere</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/rusland-vil-likvidere-ledere-i-forsvarsindustrien-stefan-staar-allerede-paa-putins-doedsliste" target="_blank">Rusland vil likvidere ledere i forsvarsindustrien: Stefan står allerede på Putins dødsliste</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/saa-kom-lovforslaget-om-sproejteforbud-bekymring-erstatninger-haandhaevelse-og-oevrig-forurening-af" target="_blank">Så kom lovforslaget om sprøjteforbud: Bekymring for erstatninger, håndhævelse og øvrig forurening af drikkevandet</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/partier-vil-smide-techgigant-ud-efter-ai-forsoeg-med-danske-sundhedsdata" target="_blank">Partier vil smide techgigant ud efter AI-forsøg med danske sundhedsdata</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/holdning/kaere-rigsrevision-kulegrav-vejdirektoratets-dyre-hukommelsestab-ved-limfjorden" target="_blank">Leder: Kære Rigsrevision. Kulegrav Vejdirektoratets dyre hukommelsestab ved Limfjorden</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/ny-energinet-topchef-vil-presse-mere-ud-af-elnettet-vi-skal-bygge-meget-mere-meget-hurtigere" target="_blank">Ny Energinet-topchef vil presse mere ud af elnettet: »Vi skal bygge meget mere, meget hurtigere«</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Ingeniøren articles]</strong> <a href="https://ing.dk/artikel/vestsjaelland-faar-110-nye-soeer-men-foerst-skal-fosfor-bombe-ryddes-af-vejen" target="_blank">Vestsjælland får 110 nye søer: Men først skal fosfor-bombe ryddes af vejen</a> <a href="https://ing.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/efter-gigantisk-cpr-tyveri-her-skal-danske-myndigheder-rydde-op" target="_blank">Efter gigantisk CPR-tyveri: Her skal danske myndigheder rydde op</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/kryptering-vaeltede-patricks-chikanesag-nu-advarer-ekspert-om-grundlaeggende-retssikkerhedsproblem" target="_blank">Kryptering væltede Patricks chikanesag: Nu advarer ekspert om »grundlæggende retssikkerhedsproblem«</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/hvorfor-kan-la-ikke-lide-theta" target="_blank">Blogindlæg: Hvorfor kan LA ikke lide Theta ?</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/paradoksalt-comeback-klassisk-computerchip-vender-staerkt-tilbage" target="_blank">Paradoksalt comeback: Klassisk computerchip vender stærkt tilbage</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/nye-tal-afsloerer-datacentre-vokser-i-koeen-til-elnettet" target="_blank">Nye tal afslører: Datacentre vokser i køen til elnettet</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/cpr-systemet-ramt-af-nyt-massivt-angreb-nyt-system-kan-tage-aarevis-udvikle" target="_blank">CPR-systemet ramt af nyt »massivt« angreb: Nyt system kan tage årevis at udvikle</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/saadan-opstod-panikken-om-kvantecomputere-og-vores-kryptering" target="_blank">Sådan opstod panikken om kvantecomputere og vores kryptering</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/mikrofilms-genkomst" target="_blank">Blogindlæg: Mikrofilms genkomst</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/saadan-tackler-vi-udvikling-med-agenter-praktiske-erfaringer-fra-frontlinjen" target="_blank">Vidensindlæg: Sådan tackler vi udvikling med agenter: Praktiske erfaringer fra frontlinjen</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/theta-kom-flyvende-fra-start-ekspert-peger-paa-en-ting-der-kan-afgoere-platformens-succes" target="_blank">Theta kom flyvende fra start: Ekspert peger på én ting, der kan afgøre platformens succes</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/massevis-af-angreb-mod-danmark-efter-alvorlig-microsoft-saarbarhed-hvis-det-her-ikke-er-en-ulv-saa" target="_blank">Massevis af angreb mod Danmark efter alvorlig Microsoft-sårbarhed: »Hvis det her ikke er en ulv, så ved jeg ikke, hvad er«</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/artikel/ny-ungdomsuddannelse-koster-ekstra-it-regning-paa-over-300-millioner" target="_blank">Ny ungdomsuddannelse koster ekstra it-regning på over 300 millioner</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Version2 articles]</strong> <a href="https://www.version2.dk/holdning/hoert-spaf" target="_blank">Blogindlæg: Hørt Spaf!</a> <a href="https://www.version2.dk/user/login?destination=/" target="_blank" style="font-size:0.85em; color:#555;">(Log ind via IDA)</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/mindst-13-omkommet-i-mudderskred-i-peru" target="_blank">Mindst 13 omkommet i mudderskred i Peru</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/repraesentanternes-hus-stemmer-forbud-mod-kinesiske-biler" target="_blank">Repræsentanternes Hus stemmer for forbud mod kinesiske biler</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/nationalbanken-foelger-ecb-og-haever-renten-3" target="_blank">Nationalbanken følger ECB og hæver renten</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/formodet-bagmand-i-narkosag-udleveret-fra-dubai-og-varetaegtsfaengslet" target="_blank">Formodet bagmand i narkosag udleveret fra Dubai og varetægtsfængslet</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/lidl-tilbagekalder-aender" target="_blank">Lidl tilbagekalder ænder</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/21-aarig-tiltalt-fremme-terror-paa-sociale-medier" target="_blank">21-årig tiltalt for at fremme terror på sociale medier</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/flere-anholdt-efter-knivstikkeri-i-nysted-paa-lolland" target="_blank">Flere anholdt efter knivstikkeri i Nysted på Lolland</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/ecb-haever-renten" target="_blank">ECB hæver renten</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/imran-rashid-er-ny-formand-boerneraadet" target="_blank">Imran Rashid er ny formand for Børnerådet</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/til-februar-bliver-de-foerste-spadestik-taget-til-koebenhavns-nye-metrolinje" target="_blank">Til februar bliver de første spadestik taget til Københavns nye metrolinje</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/eu-vedtager-den-22-sanktionspakke-mod-rusland" target="_blank">EU vedtager den 22. sanktionspakke mod Rusland</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/fire-historier-er-nomineret-til-cavlingprisen" target="_blank">Fire historier er nomineret til Cavlingprisen</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/filippinernes-vicepraesident-fundet-skyldig-ved-rigsret" target="_blank">Filippinernes vicepræsident fundet skyldig ved rigsret</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/nyt-stenrev-har-paa-et-aar-skabt-liv-paa-havbunden" target="_blank">Nyt stenrev har på et år skabt liv på havbunden</a></li><li style="margin-bottom:6px;"><strong>[Kort nyt | DR]</strong> <a href="https://www.dr.dk/nyheder/seneste/tv-2-bliver-medejer-af-ritzau" target="_blank">TV 2 bliver medejer af Ritzau</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/udland/argentinsk-ekspraesident-faar-lempet-vilkaarene-for-sin-husarrest?rss" target="_blank">Argentinsk ekspræsident får lempet vilkårene for sin husarrest</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/erhverv/novos-naeste-vaegttabshaab-faar-groent-lys-i-usa?rss" target="_blank">Novos næste vægttabshåb får grønt lys i USA</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/udland/norsk-specialenhed-henlaegger-sager-om-marius-borg-hoeiby?rss" target="_blank">Norsk specialenhed henlægger sager om Marius Borg Høiby</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/sport/fc-midtjylland-fuldender-dansk-kvartet-i-knockoutkampe?rss" target="_blank">FC Midtjylland fuldender dansk kvartet i knockoutkampe</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/athena-danmark/marks-arbejdsgiver-satte-detektiver-paa-ham-det-var-ved-at-smadre-en-hel-familie?rss" target="_blank">Marks arbejdsgiver satte detektiver på ham – det var ved at smadre en hel familie</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/danmark/egon-olsens-bowlerhat-faar-hammerslag-paa-95-000-kroner?rss" target="_blank">Egon Olsens bowlerhat får hammerslag på 95.000 kroner</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/udland/justitsminister-vil-foere-til-retssag-hvis-trumps-veto-af-epstein-lov-afvises?rss" target="_blank">Justitsminister: Vil føre til retssag hvis Trumps veto af Epstein-lov afvises</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/danmark/influenza-ventes-at-ramme-flere-hen-over-julen?rss" target="_blank">Influenza ventes at ramme flere hen over julen</a></li><li style="margin-bottom:6px;"><strong>[RESPONSYS - Forside GENERELT]</strong> <a href="https://avisendanmark.dk/krimi/tre-teenagere-sigtes-for-at-svindle-aeldre-borgere-i-sorg?rss" target="_blank">Tre teenagere sigtes for at svindle ældre borgere i sorg</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-tre-moedre-til-handicappede-staar-frem-om-gruopvaekkende-problemer-paa-botilbud" target="_blank">Tre mødre til handicappede står frem om gruopvækkende problemer på botilbud</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-dansk-professor-slaar-rekord-og-loeser-lego-gaade" target="_blank">Dansk professor slår rekord og løser Lego-gåde</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-dit-postnummer-afsloerer-chancen-for-at-du-skal-have-chips-paa-julebordet" target="_blank">Dit postnummer afslører chancen for, at du skal have chips på julebordet</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-de-bliver-ikke-inviteret-til-fester-hun-har-et-bud-paa-hvorfor" target="_blank">De bliver ikke inviteret til fester – hun har et bud på hvorfor</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-16-sovemedicin-bliver-udskrevet-i-stor-stil-men-eksperter-tvivler-paa-effekt" target="_blank">Sovemedicin bliver udskrevet i stor stil, men eksperter tvivler på effekt</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/penge/2026-12-17-ny-liste-afsloerer-store-forskelle-i-danskernes-tilfredshed-med-forsikringsselskaber" target="_blank">Ny liste afslører store forskelle i danskernes tilfredshed med forsikringsselskaber</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/krimi/2026-12-17-21-aarig-mand-tiltales-for-at-fremme-terror-paa-tiktok-og-whatsapp" target="_blank">21-årig mand tiltales for at fremme terror på TikTok og WhatsApp</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/politik/2026-11-09-et-moerklagt-ministermoede-og-et-lager-fyldt-med-rotter-nu-kommer-svarene-om-dramatiske-doegn-i-kornskandale" target="_blank">Et mørklagt ministermøde og et lager fyldt med rotter – nu kommer svarene om dramatiske døgn i kornskandale</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/krimi/2026-12-17-politiet-advarer-om-risiko-for-haelervarer-paa-gensalgsplatforme" target="_blank">Politiet advarer om risiko for hælervarer på gensalgsplatforme</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-dao-parat-til-julekaos-nu-er-det-sidste-chance-for-at-sende-julekort" target="_blank">Dao parat til julekaos – nu er det sidste chance for at sende julekort</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/politik/2026-12-17-medieforlig-paa-trapperne-erfarer-tv-2" target="_blank">Medieforlig på trapperne, erfarer TV 2</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/samfund/2026-12-17-mobilepay-advarer-om-svindelbeskeder" target="_blank">MobilePay advarer om svindelbeskeder</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/krimi/2026-12-17-sorg-svindlere-anholdt-for-svindel-efter-doedsannoncer" target="_blank">Sorg-svindlere anholdt for svindel efter dødsannoncer</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/udland/2026-12-16-deres-maend-lod-fremmede-voldtage-dem-i-smug-nu-tegner-der-sig-et-uhyggeligt-moenster" target="_blank">Deres mænd lod fremmede voldtage dem i smug – nu tegner der sig et uhyggeligt mønster</a></li><li style="margin-bottom:6px;"><strong>[TV 2 Nyheder]</strong> <a href="https://nyheder.tv2.dk/udland/2026-12-17-trump-kritiseret-talkshow-med-jimmy-kimmel-fortsaetter-til-2028" target="_blank">Trump-kritiseret talkshow med Jimmy Kimmel fortsætter til 2028</a></li>
         </ul>
       </details>
     </section>
